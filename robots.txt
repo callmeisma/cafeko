@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# In-store TV screens
+Disallow: /tv/
+
+Sitemap: https://cafeko.us/sitemap.xml
