@@ -1,16 +1,37 @@
-# React + TypeScript + Vite
+# CAFÉKO website (cafeko.us)
 
-npm run dev
-npm run predeploy
-npm run deploy
+```
+npm run dev       # local dev server
+npm run build     # type-check, build, then prerender public pages to static HTML
+npm run deploy    # build + publish dist/ to GitHub Pages
+```
 
-TV - To switch between modes, change only the URL:
+## Pages
 
-URL Result
-/menu-screen Portrait, rotated clockwise (the default)
-/menu-screen?rotate=landscape Horizontal
-/menu-screen?rotate=ccw Portrait, rotated the other way
-/menu-screen?rotate=flip Horizontal, upside-down mount
+| URL | What |
+| --- | --- |
+| `/` | Home (English) |
+| `/es` | Same home page in Spanish |
+| `/real-fruit-ice-cream` | Real Fruit Ice Cream landing page |
+| `/menu` | Public web menu (responsive, indexed by search engines) |
+| `/tv/menu` | Landscape menu board for the in-store TV |
+| `/tv/cafeko`, `/tv/eko` | TV slideshows |
+
+TV rotation is set in the URL: `/tv/cafeko` (portrait, rotated clockwise, the default),
+`/tv/cafeko/landscape`, `/tv/cafeko?rotate=ccw`, `/tv/cafeko?rotate=flip`.
+TV pages are `noindex` and blocked in robots.txt.
+
+## SEO
+
+- Titles, descriptions, address, phone, hours and the schema.org business data live in `src/seo.ts`.
+- Home page copy for both languages lives in `src/content/home.ts`; FAQ copy in `src/content/faq.ts`.
+- `scripts/prerender.mjs` renders every page in `PAGES` to real HTML at build time
+  (`dist/index.html`, `dist/menu.html`, …) and writes `sitemap.xml` and `robots.txt`.
+  To add a public page: add it to `PAGES` in `src/seo.ts` and call `usePageMeta` in the page.
+- The live menu comes from the Google Sheet (`VITE_MENU_SHEET_CSV_URL`). Sheet rows with an empty price are hidden on the site.
+- `src/data/menu.ts` is the fallback shown if the sheet can't be loaded. Regenerate it after editing the sheet with `npm run menu:sync` (needs network access).
+
+## Vite template notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

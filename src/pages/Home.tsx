@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -8,30 +6,33 @@ import MenuPreview from "../components/MenuPreview";
 import IceCream from "../components/IceCream";
 import Visit from "../components/Visit";
 import Cta from "../components/Cta";
+import { BrandStory, HomeFaq } from "../components/BrandStory";
+import { FuelMorning, ServedCold } from "../components/Features";
+import { usePageMeta } from "../hooks/usePageMeta";
+import { useLang } from "../i18n";
+import { PAGES } from "../seo";
 
+/** Home page. Served at "/" (English) and "/es" (Spanish) with the same layout. */
 export default function Home() {
-  const location = useLocation();
+  const lang = useLang();
+  usePageMeta(lang === "es" ? PAGES.es : PAGES.home);
 
-  useEffect(() => {
-    if (location.hash) {
-      const el = document.querySelector(location.hash);
-      if (el) {
-        // small delay lets the page finish rendering/layout first
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 0);
-      }
-    }
-  }, [location]);
-  
   return (
-    <main className="relative w-full min-h-screen overflow-hidden flex flex-col">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <MenuPreview />
-      <IceCream />
-      <Visit />
-      <Cta />
+      <main className="relative flex min-h-screen w-full flex-col overflow-x-clip">
+        <Hero />
+        <About />
+        <MenuPreview />
+        <IceCream />
+        <FuelMorning />
+        <ServedCold />
+        <BrandStory />
+        <Visit />
+        <HomeFaq />
+        <Cta />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

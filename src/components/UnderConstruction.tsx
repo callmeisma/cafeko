@@ -1,3 +1,4 @@
+import InstagramIcon from './InstagramIcon';
 import LogoIcon from './Logo';
 import EkoPoseA from './EkoPoseA';
 
@@ -44,7 +45,7 @@ export default function Hero() {
           rel="noreferrer"
           className="text-c-orange z-10 text-base md:text-lg flex items-center justify-center gap-2"
         >
-          <i className="fa-brands fa-instagram text-c-orange z-10 text-2xl"></i>
+          <InstagramIcon className="size-6" />
           <span className='underline'>Follow us on Instagram</span>
         </a>
       </div>

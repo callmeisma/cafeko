@@ -1,41 +1,47 @@
+import { useCopy } from "../content/home";
+import { useLang } from "../i18n";
+import AccentLines from "./AccentLines";
+import { Pill } from "./Sign";
+import { ADDRESS_LINE, HOURS_EN, HOURS_ES, INSTAGRAM_URL, MAPS_URL, PHONE_DISPLAY, PHONE_TEL } from "../seo";
+
 export default function Visit() {
+  const t = useCopy().visit;
+  const hours = useLang() === "es" ? HOURS_ES : HOURS_EN;
+
   return (
-    <section
-      id="visit"
-      className="mx-auto grid max-w-[1400px] gap-10 px-6 py-24 lg:grid-cols-2 lg:px-12"
-    >
-
+    <section id="visit" className="mx-auto grid max-w-[1400px] scroll-mt-24 gap-12 px-6 pb-24 pt-32 lg:grid-cols-2 lg:px-12">
       <div className="flex items-center">
-        <div className="flex flex-col items-start justify-start gap-4">
-          <p className="font-boyrun uppercase text-[#FF5A1F]">
-            Come say hi
-          </p>
-
-          <h2 className="mt-2 font-chunko text-6xl uppercase md:text-8xl">
-            VISIT
-            <br />
-            <span className="text-[#0878C9]">CAFÉKO</span>
+        <div className="flex flex-col items-start gap-4">
+          <p className="font-boyrun text-3xl text-c-ink md:text-4xl">{t.eyebrow}</p>
+          <h2 className="font-chunko tracking-[0.04em] text-[clamp(3.5rem,9vw,7.5rem)] uppercase leading-[0.92] text-c-orange">
+            <AccentLines {...t.title} accentClass="text-c-blue" />
           </h2>
 
-          <p className="mt-6 max-w-lg text-xl leading-relaxed">
-            Find us inside EKO Padel & Pickle. You don't need to play
-            to stop by - come for coffee, a treat, or your new
-            favorite ice cream.
-          </p>
+          <p className="mt-4 max-w-lg text-xl leading-relaxed text-c-ink/85">{t.text}</p>
 
-          <div className="mt-8 space-y-3 font-boyrun">
-            <a href="https://maps.app.goo.gl/5WrhFSkjyFGNb2368" target="_blank" rel="noopener noreferrer" className="link">📍 EKO PADEL & PICKLE</a>
-            <p className="pt-4">☕ COFFEE • ICE CREAM • BAKERY</p>
-            <a href="https://instagram.com/cafeko.us" target="_blank" rel="noopener noreferrer" className="text-xl link">📸 @cafeko.us</a>
-          </div>
+          <Pill className="mt-4 !text-left">
+            <span className="font-bold">{t.place}</span>
+            <br />
+            {ADDRESS_LINE}
+          </Pill>
+
+          <address className="mt-2 space-y-3 font-boyrun text-2xl not-italic text-c-ink">
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="link block">📍 Google Maps →</a>
+            <a href={`tel:${PHONE_TEL}`} className="link block">📞 {PHONE_DISPLAY}</a>
+            <span className="block">🕘 {hours}</span>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="link block">📸 @cafeko.us</a>
+          </address>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[50px]">
+      <div className="overflow-hidden rounded-[24px] shadow-xl">
         <img
-          src="/images/cafeko-location.png"
-          alt="CAFÉKO inside EKO Padel & Pickle"
-          className="h-full min-h-[450px] w-full object-cover"
+          src="/images/cafeko-location.webp"
+          alt={t.imageAlt}
+          width={1200}
+          height={900}
+          loading="lazy"
+          className="h-full min-h-[420px] w-full object-cover"
         />
       </div>
     </section>

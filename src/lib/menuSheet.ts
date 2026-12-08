@@ -2,6 +2,7 @@ import type { MenuItem } from "../data/menu";
 
 export type MenuData = {
   coffee: MenuItem[];
+  smoothies: MenuItem[];
   drinks: MenuItem[];
   iceCream: MenuItem[];
   milkshakes: MenuItem[];
@@ -14,6 +15,8 @@ export type MenuData = {
 // or "Food::Muffin" — that part becomes item.subcategory and renders as a sub-heading.
 const CATEGORY_MAP: Record<string, keyof MenuData> = {
   coffee: "coffee",
+  smoothies: "smoothies",
+  smoothie: "smoothies",
   drinks: "drinks",
   drink: "drinks",
   icecream: "iceCream",
@@ -99,6 +102,7 @@ export function parseMenuCsv(csvText: string): MenuData | null {
 
   const buckets: Record<keyof MenuData, (MenuItem & { order: number })[]> = {
     coffee: [],
+    smoothies: [],
     drinks: [],
     iceCream: [],
     milkshakes: [],
@@ -116,11 +120,13 @@ export function parseMenuCsv(csvText: string): MenuData | null {
     if (!key) continue;
 
     const name = (r[nameIdx] || "").trim();
-    if (!name) continue;
+    const price = (r[priceIdx] || "").trim();
+    // Rows without a price are drafts (e.g. a new item whose price isn't set yet): hide them.
+    if (!name || !price) continue;
 
     buckets[key].push({
       name,
-      price: (r[priceIdx] || "").trim(),
+      price,
       description: descIdx !== -1 ? (r[descIdx] || "").trim() || undefined : undefined,
       subcategory: sub,
       order: orderIdx !== -1 ? parseFloat(r[orderIdx]) || 0 : 0,
@@ -133,6 +139,7 @@ export function parseMenuCsv(csvText: string): MenuData | null {
 
   return {
     coffee: buckets.coffee,
+    smoothies: buckets.smoothies,
     drinks: buckets.drinks,
     iceCream: buckets.iceCream,
     milkshakes: buckets.milkshakes,

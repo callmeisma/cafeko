@@ -1,6 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
 @import "tailwindcss";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
 
 @font-face {
   font-family: "Boyrun";
@@ -20,14 +18,12 @@
 
 @font-face {
   font-family: "Aimla";
-  src: url("./assets/fonts/Aimla-Regular.otf") format("opentype");
+  src: url("./assets/fonts/Aimla.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-@import "tailwindcss";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
 
 @theme {
   --font-sans: "Aimla", "Lexend", sans-serif;
@@ -36,13 +32,15 @@
   --font-boyrun: "Boyrun", sans-serif;
   --font-chunko: "Chunko", sans-serif;
 
-  --color-c-beige: #fff3d0;
-  --color-c-pink: #f4c2e4;
-  --color-c-yellow: #ffdb65;
-  --color-c-orange: #fc5d0a;
+  /* Sampled from the in-store signs (2026) */
+  --color-c-beige: #f9f1ce;
+  --color-c-pink: #e4bfe0;
+  --color-c-yellow: #f3d86d;
+  --color-c-orange: #db5d1b;
   --color-c-green: #afc63c;
-  --color-c-blue: #148bcd;
+  --color-c-blue: #4f88c8;
   --color-c-brown: #a4794e;
+  --color-c-ink: #111111;
 }
 
 html,
@@ -52,7 +50,7 @@ body,
 }
 
 body {
-  @apply bg-c-beige font-sans text-neutral-950;
+  @apply bg-c-beige font-sans text-c-ink;
 }
 
 .link {

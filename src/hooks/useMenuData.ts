@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { fetchMenuFromSheet, type MenuData } from "../lib/menuSheet";
 import {
   coffee as fallbackCoffee,
+  smoothies as fallbackSmoothies,
   drinks as fallbackDrinks,
   iceCream as fallbackIceCream,
   milkshakes as fallbackMilkshakes,
@@ -11,6 +12,7 @@ import {
 
 const FALLBACK: MenuData = {
   coffee: fallbackCoffee,
+  smoothies: fallbackSmoothies,
   drinks: fallbackDrinks,
   iceCream: fallbackIceCream,
   milkshakes: fallbackMilkshakes,

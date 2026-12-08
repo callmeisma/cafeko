@@ -1,127 +1,81 @@
+import { useCopy } from "../content/home";
+import { Pill, Sticker, Wave } from "./Sign";
+
 export default function Hero() {
+  const t = useCopy().hero;
+
   return (
-    <main className="min-h-screen overflow-hidden">
-      <section className="flex w-full flex-col gap-10 px-6 py-14 md:flex-row md:gap-2 md:px-10 md:py-20">
-        <div className="relative flex w-full flex-col items-center justify-center gap-6 px-2 text-center sm:gap-8 md:w-1/2 md:items-center md:px-16 md:text-left lg:px-32">
+    <div className="overflow-x-clip">
+      <section className="flex w-full flex-col gap-10 px-6 pb-20 pt-8 md:min-h-[82vh] md:flex-row md:items-center md:gap-4 md:px-10 md:pb-24 lg:px-16">
+        <div className="flex w-full flex-col items-center gap-7 text-center md:w-[55%] md:items-start md:text-left">
+          <Pill>{t.badge}</Pill>
 
-          <div className="inline-flex rotate-[-2deg] rounded-full bg-c-green px-4 py-2 font-boyrun text-xs uppercase sm:px-5 sm:text-sm">
-            Coffee • Real Fruit Ice Cream
-          </div>
-
-          <h1 className="flex flex-col items-center text-c-blue font-chunko text-5xl uppercase leading-[0.86] tracking-tight sm:text-6xl md:items-start md:text-7xl lg:text-8xl">
-            <span>YOUR NEW</span>
-            <span className="text-c-orange">HAPPY</span>
-            <span>PLACE.</span>
+          <h1 className="font-chunko tracking-[0.04em] text-[clamp(3.5rem,10vw,8.5rem)] uppercase leading-[0.92] text-c-orange">
+            {t.title.lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h1>
 
-          <p className="text-base text-c-blue sm:text-lg md:text-xl">
-            Coffee, bakery treats and our signature New Zealand
-            Real Fruit Ice Cream - all inside EKO Padel & Pickle.
-          </p>
+          <p className="max-w-xl text-lg leading-relaxed text-c-ink/85 md:text-xl">{t.intro}</p>
 
           <div className="flex flex-wrap justify-center gap-4 md:justify-start">
             <a
               href="#menu"
-              className="rounded-full bg-c-blue px-6 py-3.5 font-boyrun text-sm uppercase text-white transition hover:-translate-y-1 focus:-translate-y-1 sm:px-7 sm:py-4 sm:text-base"
+              className="rounded-full bg-c-orange px-8 py-4 font-boyrun text-lg uppercase md:text-xl text-c-beige transition hover:-translate-y-1 focus-visible:-translate-y-1"
             >
-              Explore the Menu →
+              {t.ctaMenu}
             </a>
-
             <a
               href="#visit"
-              className="rounded-full border-2 border-c-blue px-6 py-3.5 font-boyrun text-sm uppercase text-c-blue transition hover:-translate-y-1 focus:-translate-y-1 sm:px-7 sm:py-4 sm:text-base"
+              className="rounded-full border-[3px] border-c-orange px-8 py-4 font-boyrun text-lg uppercase md:text-xl text-c-orange transition hover:-translate-y-1 focus-visible:-translate-y-1"
             >
-              Come Visit Us
+              {t.ctaVisit}
             </a>
           </div>
         </div>
 
-        {/* HERO IMAGE */}
-        <div className="flex w-full items-center justify-center md:w-1/2">
-          {/* One grouped artboard */}
-          <div className="relative aspect-square w-[70%] max-w-[420px] sm:w-[80%] md:w-[88%] md:max-w-[620px]">
-
-            {/* BLUE CIRCLE */}
-            <div className="absolute inset-[10%] rounded-full bg-c-blue" />
-
-            {/* ICE CREAM */}
+        {/* Product collage, like the signs: cut-out product on a flat color shape + sticker */}
+        <div className="flex w-full items-center justify-center md:w-[45%]">
+          <div className="relative aspect-square w-[78%] max-w-[560px]">
+            <div className="absolute inset-[8%] rounded-full bg-c-pink" />
             <img
-              src="/images/menu/icecream-mango.png"
-              alt="CAFÉKO New Zealand Real Fruit Ice Cream"
-              className="
-                absolute
-                left-1/2
-                top-[2%]
-                z-10
-                h-[92%]
-                w-auto
-                -translate-x-1/2
-                object-contain
-              "
+              src="/images/menu/icecream-mango.webp"
+              alt={t.imageAlt}
+              width={796}
+              height={900}
+              fetchPriority="high"
+              className="absolute left-1/2 top-0 z-10 h-[94%] w-auto -translate-x-1/2 object-contain drop-shadow-xl"
             />
-
-            {/* YUM */}
-            <div
-              className="
-                absolute
-                left-[18%]
-                top-[10%]
-                z-20
-                -rotate-12
-                rounded-full
-                bg-c-pink
-                px-[4%]
-                py-[2.5%]
-                font-chunko
-                text-[clamp(10px,1.5vw,20px)]
-                text-c-orange
-              "
-            >
-              YUM!
+            <div className="absolute left-[4%] top-[12%] z-20 -rotate-12 rounded-full bg-c-blue px-[5%] py-[2.5%] font-chunko tracking-[0.04em] text-[clamp(12px,1.6vw,22px)] text-c-beige">
+              {t.yum}
             </div>
-
-            {/* GOOD VIBES */}
-            <div
-              className="
-                absolute
-                bottom-[1%]
-                right-[0%]
-                z-20
-                rotate-[6deg]
-                rounded-[25px]
-                bg-c-yellow
-                px-[5%]
-                py-[3.5%]
-                font-chunko
-                text-[clamp(10px,1.5vw,20px)]
-                uppercase
-                shadow-lg
-              "
-            >
-              MADE WITH
+            <div className="absolute bottom-[2%] right-0 z-20 rotate-6 rounded-[1.2rem] bg-c-yellow px-[5%] py-[3.5%] font-chunko tracking-[0.04em] text-[clamp(11px,1.5vw,20px)] uppercase leading-tight text-c-orange shadow-lg">
+              {t.vibes[0]}
               <br />
-              GOOD VIBES ♥
+              {t.vibes[1]}
             </div>
-
+            <Sticker className="-left-[6%] bottom-[4%] z-30 h-[34%] -rotate-12" blob="fill-c-beige" body="fill-c-orange" />
           </div>
         </div>
       </section>
 
-      <section className="bg-c-blue px-6 py-8 text-white">
-        <div className="mx-auto grid max-w-[1300px] grid-cols-2 gap-6 text-center md:grid-cols-4">
-          {[
-            ["🍓", "REAL INGREDIENTS"],
-            ["⚡", "GOOD ENERGY"],
-            ["☕", "MADE TO ORDER"],
-            ["♥", "MADE WITH LOVE"],
-          ].map(([icon, text]) => (
-            <div key={text}>
-              <div className="mb-2 text-3xl">{icon}</div>
-              <div className="font-boyrun text-sm uppercase">{text}</div>
-            </div>
+      {/* Orange band with wavy edges, like the bottom of the flavors sign */}
+      <section className="relative bg-c-orange px-6 py-12 text-c-beige md:py-14">
+        <Wave fill="fill-c-orange" />
+        <ul className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-10 text-center md:grid-cols-4">
+          {t.badges.map(([icon, text]) => (
+            <li key={text} className="flex flex-col items-center">
+              <span aria-hidden="true" className="mb-3 text-5xl md:text-6xl">{icon}</span>
+              <span className="font-chunko text-[clamp(1.5rem,2.6vw,2.4rem)] uppercase leading-[0.95] tracking-[0.04em]">
+                {text}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
+        <Wave fill="fill-c-orange" position="bottom" />
       </section>
-    </main>
+    </div>
   );
 }
