@@ -1,3 +1,4 @@
+import InstagramIcon from "../components/InstagramIcon";
 import type { MenuItem } from "../data/menu";
 import { useMenuData } from "../hooks/useMenuData";
 import { useScreenOrientation } from "../components/TvScreen";
@@ -193,7 +194,7 @@ function MenuFooter() {
   return (
     <footer className="slide-anim-footer flex items-center justify-between border-t border-black/10 pt-4">
       <div className="flex items-center gap-3 text-c-orange">
-        <i className="fa-brands fa-instagram text-xl" />
+        <InstagramIcon className="size-5" />
         <span className="text-[0.72rem] uppercase tracking-[0.14em]">Follow us</span>
         <strong className="font-boyrun text-[0.9rem] tracking-wide">@CAFEKO.US</strong>
       </div>

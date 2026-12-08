@@ -1,68 +1,70 @@
 import { Link } from "react-router-dom";
-      
+import { useCopy } from "../content/home";
+import { Pill, Scribble, Sticker, Wave } from "./Sign";
+
+/** Styled after the two ice cream signs: pink panel, blue type, blue pill, handwritten line, fruit cards. */
 export default function IceCream() {
+  const t = useCopy().iceCream;
+
   return (
-    <section
-      id="icecream"
-      className="relative overflow-hidden bg-[#CBEA64] px-6 py-24 lg:px-12"
-    >
-      {/* decorative shapes */}
-      <div className="absolute left-[5%] top-10 text-7xl">✦</div>
-      <div className="absolute bottom-10 right-[5%] rotate-12 text-7xl">
-        ♥
-      </div>
+    <section id="icecream" className="relative scroll-mt-24 bg-c-pink px-6 pb-24 pt-20 lg:px-12">
+      <Wave fill="fill-c-pink" />
 
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2">
-
-        <div className="order-2 lg:order-1">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2">
+        <div className="relative">
           <img
-            src="/images/menu/icecream-trio.png"
-            alt="CAFÉKO New Zealand Real Fruit Ice Cream"
-            className="mx-auto max-h-[650px] rounded-[40px] object-cover shadow-xl"
+            src="/images/posters/real-fruit-ice-cream.webp"
+            alt={t.posterAlt}
+            width={900}
+            height={1355}
+            loading="lazy"
+            className="mx-auto h-auto w-full max-w-[520px] rotate-[-2deg] rounded-[14px] shadow-2xl"
           />
         </div>
 
-        <div className="order-1 lg:order-2">
-          <div className="mb-4 inline-block rotate-[2deg] rounded-full bg-[#FF5A1F] px-5 py-2 font-boyrun uppercase text-white">
-            Our Signature
-          </div>
-
-          <h2 className="font-chunko text-[clamp(55px,6vw,95px)] uppercase leading-[0.86]">
-            REAL
-            <br />
-            FRUIT.
-            <br />
-            <span className="text-[#FF5A1F]">REAL GOOD.</span>
+        <div className="text-center lg:text-left">
+          <p className="mb-4 font-boyrun text-3xl text-c-ink md:text-4xl">{t.badge}</p>
+          <h2 className="font-chunko tracking-[0.04em] text-[clamp(3rem,7.5vw,6.5rem)] uppercase leading-[0.92] text-c-blue">
+            {t.title.lines.map((line) => (
+              <span key={line} className="block">{line}</span>
+            ))}
           </h2>
 
-          <p className="mt-7 max-w-xl text-xl leading-relaxed">
-            Our New Zealand-style Real Fruit Ice Cream is blended
-            fresh when you order it.
-          </p>
+          <p className="mx-auto mt-6 max-w-xl text-xl leading-relaxed text-c-ink/85 lg:mx-0">{t.text}</p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            {[
-              "REAL FRUIT",
-              "MADE TO ORDER",
-              "NO PRESERVATIVES",
-              "SERIOUSLY DELICIOUS",
-            ].map((item) => (
-              <span
-                key={item}
-                className="rounded-full border-2 border-[#06365C] px-4 py-2 font-boyrun text-sm"
-              >
-                {item}
-              </span>
+          <Pill className="mt-8">{t.base}</Pill>
+          <Scribble className="mt-6">{t.pair}</Scribble>
+
+          <ul className="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
+            {t.fruits.map((fruit) => (
+              <li key={fruit} className="rounded-[8px] bg-white px-5 py-2.5 text-base font-bold uppercase md:text-lg tracking-wide text-c-ink shadow-sm">
+                {fruit}
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <Link
-            to="/menu"
-            className="mt-8 inline-block rounded-full bg-[#06365C] px-7 py-4 font-boyrun uppercase text-white"
-          >
-            See the Flavors →
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
+            <Link to="/menu#ice-cream" className="rounded-full bg-c-blue px-8 py-4 font-boyrun text-lg uppercase md:text-xl text-c-beige transition hover:-translate-y-1">
+              {t.ctaFlavors}
+            </Link>
+            <Link to="/real-fruit-ice-cream" className="inline-block rounded-full border-[3px] border-c-blue px-8 py-4 font-boyrun text-lg uppercase text-c-blue transition hover:-translate-y-1">
+              {t.ctaLearn}
+            </Link>
+          </div>
         </div>
+      </div>
+
+      {/* The fruits, straight from the flavors sign */}
+      <div className="relative mx-auto mt-20 max-w-[1100px]">
+        <img
+          src="/images/menu/fruit-options.webp"
+          alt={t.fruitsAlt}
+          width={1400}
+          height={1085}
+          loading="lazy"
+          className="h-auto w-full rounded-[14px] shadow-xl"
+        />
+        <Sticker className="-right-4 -top-12 h-28 rotate-12 md:-right-10 md:h-40" blob="fill-c-yellow" body="fill-c-blue" />
       </div>
     </section>
   );
