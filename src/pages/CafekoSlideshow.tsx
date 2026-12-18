@@ -1,19 +1,19 @@
 import Slideshow, { type Slide } from "../components/Slideshow";
-import VideoTemplateSlide from "../slides/VideoTemplateSlide";
+// import VideoTemplateSlide from "../slides/VideoTemplateSlide";
 
 
 export default function CafekoSlideshow() {
   const slides: Slide[] = [
-    {
-      id: "icecream-video",
-      node: (
-        <VideoTemplateSlide
-          src="/images/slides/cafeko-icecream-strawberry-mango.mp4"
-          poster="/images/slides/cafeko-icecream-strawberry-mango-poster.jpg"
-        />
-      ),
-      seconds: 14,
-    },
+    // {
+    //   id: "icecream-video",
+    //   node: (
+    //     <VideoTemplateSlide
+    //       src="/images/slides/cafeko-icecream-strawberry-mango.mp4"
+    //       poster="/images/slides/cafeko-icecream-strawberry-mango-poster.jpg"
+    //     />
+    //   ),
+    //   seconds: 14,
+    // },
     { id: "food-img", src: "/images/slides/Food-Portrait-Slide.png" },
     { id: "ice-cream-img", src: "/images/slides/Ice-Cream-Portrait-Slide.png" },
     { id: "canela-caramel-img", src: "/images/slides/Cafeko-Canela Caramel-Poster.png" },
